@@ -39,7 +39,7 @@
 
 **Quick Navigation**
 
-[🌍 Platforms](#-platforms) · [✨ Features](#-features) · [🏗️ Architecture](#️-architecture) · [🔒 Security](#-security) · [📂 Structure](#-folder-structure) · [🗄️ Database](#️-database-tables) · [🕵️ Analysis](#️-detailed-project-analysis--engineering-mechanics) · [🧰 Libraries](#-libraries-used) · [🤔 FAQ](#-faq)
+[🌍 Platforms](#-platforms) · [✨ Features](#-features) · [📸 Screenshots](#-screenshots) · [🏗️ Architecture](#️-architecture) · [🔒 Security](#-security) · [📂 Structure](#-folder-structure) · [🗄️ Database](#️-database-tables) · [🕵️ Analysis](#️-detailed-project-analysis--engineering-mechanics) · [🧰 Libraries](#-libraries-used) · [🤔 FAQ](#-faq)
 
 </div>
 
@@ -100,6 +100,32 @@ Built once, runs everywhere — same codebase, three platforms.
 
 ---
 
+## 📸 Screenshots
+
+<details open>
+<summary><b>🖥️ Desktop Web / PWA</b></summary>
+
+<br>
+
+| Sign In | Create Account | Student Hub (Demo) |
+|---|---|---|
+| <img src="./screenshots/desktop-login.png" alt="Desktop Sign In" width="320"/> | <img src="./screenshots/desktop-register.png" alt="Desktop Create Account" width="320"/> | <img src="./screenshots/desktop-dashboard.png" alt="Desktop Student Hub Dashboard" width="320"/> |
+
+</details>
+
+<details>
+<summary><b>📱 Mobile (Android / iOS)</b></summary>
+
+<br>
+
+| Sign In | Create Account | Student Hub (Demo) |
+|---|---|---|
+| <img src="./screenshots/mobile-login.png" alt="Mobile Sign In" width="260"/> | <img src="./screenshots/mobile-register.png" alt="Mobile Create Account" width="260"/> | <img src="./screenshots/mobile-dashboard.png" alt="Mobile Student Hub Dashboard" width="260"/> |
+
+</details>
+
+---
+
 ## 🏗️ Architecture
 
 Here's how everything is connected:
@@ -114,31 +140,31 @@ Here's how everything is connected:
 ┌────────────────────────────────────────────────────────┐
 │             VERCEL  (Next.js 15 PWA)                   │
 │                                                        │
-│   ┌─────────────────┐      ┌──────────────────────┐    │
-│   │ Edge Middleware │      │   App Router + SWR   │    │
-│   │ (blocks probes) │      │  (pages + caching)   │    │
-│   └─────────────────┘      └──────────────────────┘    │
+│   ┌─────────────────┐      ┌──────────────────────┐   │
+│   │  Edge Middleware │      │   App Router + SWR   │   │
+│   │  (blocks probes) │      │  (pages + caching)   │   │
+│   └─────────────────┘      └──────────────────────┘   │
 └──────────────────────────┬─────────────────────────────┘
                            │  REST API + WebSocket
                            ▼
 ┌────────────────────────────────────────────────────────┐
 │             RENDER  (Flask 3.1 + Gunicorn)             │
 │                                                        │
-│  ┌────────────┐  ┌───────────┐  ┌──────────────────┐   │
-│  │ Flask Login│  │ SocketIO  │  │  Thread Pool     │   │
-│  │  Sessions  │  │ Real-time │  │  (async logging) │   │
-│  └────────────┘  └───────────┘  └──────────────────┘   │
-│  ┌────────────┐  ┌──────────┐  ┌──────────────────┐    │
-│  │Rate Limiter│  │ Talisman │  │  IDS Scanner     │    │
-│  │  (Redis)   │  │ CSP/HSTS │  │  (blocks attacks)│    │
-│  └────────────┘  └──────────┘  └──────────────────┘    │
-└───────┬───────────────────┬────────────────────────────┘
-        │                   │
-  ┌─────▼─────┐   ┌─────────▼─────────┐   ┌────────────┐
-  │ Supabase  │   │    Cloudinary     │   │  Firebase  │
-  │ PostgreSQL│   │  (File Storage)   │   │  FCM Push  │
-  │ (Pooled)  │   │  + CDN Delivery   │   │  + VAPID   │
-  └───────────┘   └───────────────────┘   └────────────┘
+│  ┌────────────┐  ┌──────────┐  ┌──────────────────┐  │
+│  │ Flask Login│  │SocketIO  │  │  Thread Pool     │  │
+│  │  Sessions  │  │Real-time │  │  (async logging) │  │
+│  └────────────┘  └──────────┘  └──────────────────┘  │
+│  ┌────────────┐  ┌──────────┐  ┌──────────────────┐  │
+│  │Rate Limiter│  │ Talisman │  │  IDS Scanner     │  │
+│  │  (Redis)   │  │ CSP/HSTS │  │  (blocks attacks)│  │
+│  └────────────┘  └──────────┘  └──────────────────┘  │
+└──────┬──────────────────┬─────────────────────────────┘
+       │                  │
+  ┌────▼────┐   ┌─────────▼─────────┐   ┌────────────┐
+  │Supabase │   │    Cloudinary     │   │  Firebase  │
+  │PostgreSQL   │  (File Storage)   │   │  FCM Push  │
+  │(Pooled) │   │  + CDN Delivery   │   │  + VAPID   │
+  └─────────┘   └───────────────────┘   └────────────┘
 ```
 
 **Why this setup?**
