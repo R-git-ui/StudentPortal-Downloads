@@ -51,7 +51,7 @@ Built once, runs everywhere — same codebase, three platforms.
 
 | | Platform | How it works |
 |---|---|---|
-| 📱 | **Android App** | Packaged into a signed `.apk` using Capacitor. Auto-built on every release. |
+| 📱 | **Android App** | Packaged into a signed `.apk` using Capacitor. Auto-built on every release. Supports **Android 7.0+** (API 24+, with updated Android System WebView; **Android 10+** recommended). |
 | 🍎 | **iPhone / iPad** | Install via Safari → "Add to Home Screen". Runs as a PWA. |
 
 ---
